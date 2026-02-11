@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Ak 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle at top,#ffdde1,#ee9ca7);
+  font-family:'Playfair Display',serif;
+  overflow:hidden;
+}
+
+.hidden{display:none}
+.center{text-align:center; max-width:360px; padding:20px; color:#5a1a2e}
+
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:#c94b6a;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+input{
+  padding:12px;
+  border-radius:25px;
+  border:none;
+  width:220px;
+  text-align:center;
+  margin-bottom:14px;
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  color:#ffb3c6;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0);opacity:1}
+  100%{transform:translateY(-160px);opacity:0}
+}
+
+/* Closed card */
+.closed-card{
+  width:260px;
+  height:380px;
+  background:linear-gradient(135deg,#fceabb,#f8b500);
+  border-radius:22px;
+  border:6px solid #fff;
+  box-shadow:0 30px 80px rgba(0,0,0,.4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  font-size:34px;
+  color:#7a2c00;
+  font-family:'Great Vibes',cursive;
+  cursor:pointer;
+  animation:floatCard 3s ease-in-out infinite;
+}
+@keyframes floatCard{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+/* Book card */
+.book{
+  width:92%;
+  max-width:900px;
+  height:560px;
+  perspective:2200px;
+}
+.cover{
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform 1.6s ease;
+}
+.cover.open{
+  transform:rotateY(-180deg);
+}
+.page{
+  position:absolute;
+  width:100%;
+  height:100%;
+  backface-visibility:hidden;
+  border-radius:22px;
+  border:6px solid #e7cfa3;
+  box-shadow:0 35px 90px rgba(0,0,0,.45);
+}
+
+/* Front */
+.front{
+  background:linear-gradient(135deg,#f6e6c9,#e7cfa3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:38px;
+  color:#6b3e1e;
+  font-family:'Great Vibes',cursive;
+}
+
+/* Inside */
+.inside{
+  background:linear-gradient(to right,
+    #fffaf0 0%,
+    #fffaf0 49%,
+    #e9dcc5 50%,
+    #fffaf0 51%,
+    #fffaf0 100%);
+  transform:rotateY(180deg);
+  display:flex;
+}
+
+/* Pages */
+.left,.right{
+  width:50%;
+  padding:28px;
+  overflow-y:auto;
+  font-size:15px;
+  line-height:1.75;
+}
+.left{border-right:1px solid #d9c9a3}
+
+.left h3,.right h2{
+  font-family:'Great Vibes',cursive;
+  font-size:28px;
+}
+
+/* Dua popup */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+.popup-box{
+  background:#fff;
+  padding:24px;
+  border-radius:18px;
+  max-width:90%;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="center" id="start">
+  <h2 style="font-family:'Great Vibes',cursive;font-size:38px;">My Ak 🤍</h2>
+  <p>
+    A small gift from my heart to yours.<br>
+    Filled with love, duas, and our journey.
+  </p>
+  <p><i>Enter my name to unlock ✨</i></p>
+  <input type="password" id="pwd" placeholder="Name">
+  <br>
+  <button onclick="unlock()">Open Your Gift</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="center hidden" id="closed">
+  <p>Tap the card 💌</p>
+  <div class="closed-card" onclick="openCard()">
+    Happy 4th Anniversary AK 🤍
+  </div>
+</div>
+
+<!-- CARD -->
+<div class="book hidden" id="book">
+  <div class="cover" id="cover">
+
+    <div class="page front">
+      Happy 4th Anniversary AK 🤍
+    </div>
+
+    <div class="page inside">
+
+      <!-- LEFT -->
+      <div class="left">
+        <h3>My Love,</h3>
+        <p>
+          We have been married since 2022. Our journey wasn’t always easy,
+          but Allah kept us together — and for that I am grateful.
+        </p>
+        <p>
+          This anniversary is special because Allah blessed us with a child.
+          From husband and wife… to mother and father. Alhamdulillah 🤍
+        </p>
+        <p>
+          Allah gave me the biggest gift through you — our child.
+          That alone is enough for me.
+        </p>
+        <p>
+          I want a simple life: saving together, learning deen,
+          praying together, and raising our daughter with Islam.
+        </p>
+        <p>
+          Help me protect my iman and become a better wife and mother,
+          so that we walk toward Jannah together.
+        </p>
+        <p><b>Forever yours,<br>Sumayya 🤍</b></p>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="right">
+        <h2>Our Duas 🤲</h2>
+        <p><b>For Marriage</b><br>
+        O Allah, place love and mercy between our hearts.</p>
+
+        <p><b>For Our Child</b><br>
+        O Allah, protect our child and grant her strong iman.</p>
+
+        <p><b>Daily Dua</b><br>
+        Rabbana hablana min azwaajina wa dhurriyyatina
+        qurrata aʿyunin wajʿalna lil-muttaqina imama
+        </p>
+
+        <p><i>
+          “A successful marriage is choosing each other every day.”
+        </i></p>
+
+        <button onclick="showDua()">Read Arabic Dua</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- DUA POPUP -->
+<div class="popup" id="dua">
+  <div class="popup-box">
+    <p>
+      رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ
+      وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا
+    </p>
+    <button onclick="hideDua()">Close</button>
+  </div>
+</div>
+
+<script>
+/* 🔐 PASSWORD = WIFE NAME */
+const WIFE_NAME = "sumayya";
+
+// Get elements
+const start = document.getElementById("start");
+const closed = document.getElementById("closed");
+const book = document.getElementById("book");
+const cover = document.getElementById("cover");
+const pwd = document.getElementById("pwd");
+const dua = document.getElementById("dua");
+
+function unlock(){
+  if(pwd.value.trim().toLowerCase() === WIFE_NAME){
+    start.classList.add("hidden");
+    closed.classList.remove("hidden");
+  } else {
+    alert("Wrong name 🤍");
+  }
+}
+
+function openCard(){
+  closed.classList.add("hidden");
+  book.classList.remove("hidden");
+  setTimeout(()=>cover.classList.add("open"),300);
+}
+
+function showDua(){dua.style.display="flex";}
+function hideDua(){dua.style.display="none";}
+</script>
+
+</body>
+</html>
